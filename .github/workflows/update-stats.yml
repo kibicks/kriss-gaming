@@ -2,6 +2,8 @@
 name: Update Fortnite Stats
 
 on:
+  push:
+    branches: [main]
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
@@ -14,6 +16,7 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    environment: github-pages
 
     steps:
       - name: Get repository
@@ -28,9 +31,9 @@ jobs:
           curl --fail --silent --show-error --get \
             "https://fortnite-api.com/v2/stats/br/v2" \
             --data-urlencode "name=HairyAxolotl6219" \
-            --data-urlencode "accountType=xbl" \
+            --data-urlencode "accountType=epic" \
             --data-urlencode "timeWindow=lifetime" \
-            --header "Authorization: ApiKey $FORTNITE_API_KEY" \
+            --header "Authorization: $FORTNITE_API_KEY" \
             --output data/stats.json
 
       - name: Upload website
