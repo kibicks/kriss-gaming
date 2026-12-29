@@ -1,0 +1,42 @@
+
+name: Update Fortnite Stats
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository
+        uses: actions/checkout@v4
+
+      - name: Fetch Fortnite statistics
+        env:
+          FORTNITE_API_KEY: ${{ secrets.FORTNITE_API_KEY }}
+        run: |
+          mkdir -p data
+
+          curl --fail --silent --show-error --get \
+            "https://fortnite-api.com/v2/stats/br/v2" \
+            --data-urlencode "name=HairyAxolotl6219" \
+            --data-urlencode "accountType=xbl" \
+            --data-urlencode "timeWindow=lifetime" \
+            --header "Authorization: ApiKey $FORTNITE_API_KEY" \
+            --output data/stats.json
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+
+      - name: Publish website
+        uses: actions/deploy-pages@v4
