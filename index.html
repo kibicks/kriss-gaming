@@ -5,46 +5,186 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>KRISS GAMING</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      background: #101b2b;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    header, section {
+      max-width: 850px;
+      margin: 20px auto;
+      padding: 22px;
+      background: #1b3045;
+      border-radius: 14px;
+    }
+
+    h1 { color: #43e6a0; }
+    h2 { color: #55baff; }
+
+    .modes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .mode {
+      background: #263f57;
+      padding: 16px;
+      border-radius: 12px;
+    }
+
+    .stat {
+      margin: 12px 0;
+      font-size: 17px;
+    }
+
+    a { color: #43e6a0; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #43e6a0;
+    }
+  </style>
 </head>
+
 <body>
 
-  <h1>KRISS GAMING</h1>
+<header>
+  <h1>KRISS GAMING 🎮</h1>
   <h2>Fortnite spēlētāja profils</h2>
-
   <h3>HairyAxolotl6219</h3>
-
   <p>Platforma: Xbox One</p>
+</header>
 
-  <h2>Mana statistika</h2>
-  <p>🏆 Uzvaras: <span id="wins">vēl nav pievienotas</span></p>
-  <p>🎯 Eliminācijas: <span id="kills">vēl nav pievienotas</span></p>
-  <p>🎮 Spēles: <span id="matches">vēl nav pievienotas</span></p>
-  <p>⭐ K/D: <span id="kd">vēl nav pievienots</span></p>
+<section>
+  <h2>🏆 Mana kopējā statistika</h2>
+  <div class="stat">Uzvaras: <span id="wins">Ielādē...</span></div>
+  <div class="stat">Eliminācijas: <span id="kills">Ielādē...</span></div>
+  <div class="stat">Spēles: <span id="matches">Ielādē...</span></div>
+  <div class="stat">K/D: <span id="kd">Ielādē...</span></div>
+  <div class="stat">Uzvaru procents: <span id="winRate">Ielādē...</span></div>
+</section>
 
-  <h2>Mana Fortnite Tracker statistika</h2>
+<section>
+  <h2>🎯 Solo, Duo un Squad statistika</h2>
+
+  <div class="modes">
+    <div class="mode">
+      <h2>🥇 SOLO</h2>
+      <p>Uzvaras: <span id="soloWins">-</span></p>
+      <p>Eliminācijas: <span id="soloKills">-</span></p>
+      <p>Spēles: <span id="soloMatches">-</span></p>
+      <p>K/D: <span id="soloKd">-</span></p>
+      <p>Uzvaru %: <span id="soloRate">-</span></p>
+    </div>
+
+    <div class="mode">
+      <h2>🥈 DUO</h2>
+      <p>Uzvaras: <span id="duoWins">-</span></p>
+      <p>Eliminācijas: <span id="duoKills">-</span></p>
+      <p>Spēles: <span id="duoMatches">-</span></p>
+      <p>K/D: <span id="duoKd">-</span></p>
+      <p>Uzvaru %: <span id="duoRate">-</span></p>
+    </div>
+
+    <div class="mode">
+      <h2>🥉 SQUAD</h2>
+      <p>Uzvaras: <span id="squadWins">-</span></p>
+      <p>Eliminācijas: <span id="squadKills">-</span></p>
+      <p>Spēles: <span id="squadMatches">-</span></p>
+      <p>K/D: <span id="squadKd">-</span></p>
+      <p>Uzvaru %: <span id="squadRate">-</span></p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>📊 Vidējā vieta spēlē</h2>
+  <p id="averagePlacement">
+    Šis rādītājs nav pieejams Fortnite-API statistikā.
+  </p>
+</section>
+
+<section>
+  <h2>🌐 Mans Fortnite profils</h2>
   <a href="https://fortnitetracker.com/fortnite/profile/epic/HairyAxolotl6219/matchmaking/overview">
-    Atvērt manu Fortnite profilu
+    Atvērt Fortnite Tracker
   </a>
+</section>
 
-  <footer>
-    <h2>KRISS GAMING</h2>
-  </footer>
+<footer>
+  <h2>KRISS GAMING</h2>
+  <p>Fortnite Player Dashboard</p>
+</footer>
 
-  <script>
-    // data/stats.json is created by .github/workflows/update-stats.yml
-    fetch('data/stats.json')
-      .then(r => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
-      .then(({ data }) => {
-        const stats = data.stats.all.overall;
-        for (const key of ['wins', 'kills', 'matches', 'kd']) {
-          document.getElementById(key).textContent = stats[key];
-        }
-      })
-      .catch(err => console.error('Could not load stats:', err));
-  </script>
+<script>
+async function loadStats() {
+  try {
+    const response = await fetch('data/stats.json');
+
+    if (!response.ok) {
+      throw new Error('HTTP ' + response.status);
+    }
+
+    const result = await response.json();
+
+    if (result.status !== 200 || !result.data) {
+      throw new Error('Fortnite API returned an error');
+    }
+
+    const stats = result.data.stats.all;
+
+    function show(id, value) {
+      document.getElementById(id).textContent =
+        value ?? 'Nav pieejams';
+    }
+
+    function displayMode(mode, prefix) {
+      if (!mode) return;
+
+      show(prefix + 'Wins', mode.wins);
+      show(prefix + 'Kills', mode.kills);
+      show(prefix + 'Matches', mode.matches);
+      show(prefix + 'Kd',
+        mode.kd != null ? Number(mode.kd).toFixed(2) : null
+      );
+      show(prefix + 'Rate',
+        mode.winRate != null
+          ? Number(mode.winRate).toFixed(2) + '%'
+          : null
+      );
+    }
+
+    const overall = stats.overall;
+
+    show('wins', overall.wins);
+    show('kills', overall.kills);
+    show('matches', overall.matches);
+    show('kd',
+      overall.kd != null ? Number(overall.kd).toFixed(2) : null
+    );
+    show('winRate',
+      overall.winRate != null
+        ? Number(overall.winRate).toFixed(2) + '%'
+        : null
+    );
+
+    displayMode(stats.solo, 'solo');
+    displayMode(stats.duo, 'duo');
+    displayMode(stats.squad, 'squad');
+
+  } catch (error) {
+    console.error('Could not load Fortnite stats:', error);
+    document.getElementById('wins').textContent = 'Neizdevās ielādēt';
+  }
+}
+
+loadStats();
+</script>
 
 </body>
 </html>
