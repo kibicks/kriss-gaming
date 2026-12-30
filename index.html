@@ -16,10 +16,10 @@
   <p>Platforma: Xbox One</p>
 
   <h2>Mana statistika</h2>
-  <p>🏆 Uzvaras: vēl nav pievienotas</p>
-  <p>🎯 Eliminācijas: vēl nav pievienotas</p>
-  <p>🎮 Spēles: vēl nav pievienotas</p>
-  <p>⭐ K/D: vēl nav pievienots</p>
+  <p>🏆 Uzvaras: <span id="wins">vēl nav pievienotas</span></p>
+  <p>🎯 Eliminācijas: <span id="kills">vēl nav pievienotas</span></p>
+  <p>🎮 Spēles: <span id="matches">vēl nav pievienotas</span></p>
+  <p>⭐ K/D: <span id="kd">vēl nav pievienots</span></p>
 
   <h2>Mana Fortnite Tracker statistika</h2>
   <a href="https://fortnitetracker.com/fortnite/profile/epic/HairyAxolotl6219/matchmaking/overview">
@@ -29,6 +29,22 @@
   <footer>
     <h2>KRISS GAMING</h2>
   </footer>
+
+  <script>
+    // data/stats.json is created by .github/workflows/update-stats.yml
+    fetch('data/stats.json')
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(({ data }) => {
+        const stats = data.stats.all.overall;
+        for (const key of ['wins', 'kills', 'matches', 'kd']) {
+          document.getElementById(key).textContent = stats[key];
+        }
+      })
+      .catch(err => console.error('Could not load stats:', err));
+  </script>
 
 </body>
 </html>
