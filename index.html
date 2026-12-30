@@ -321,7 +321,18 @@
       <span class="online">● PLAYER PROFILE</span>
     </div>
   </section>
-
+<section class="chart-card" style="margin-top:25px">
+  <div class="eyebrow">FORTNITE BATTLE PASS</div>
+  <h2 style="margin:10px 0">
+    LEVEL <span class="green" id="bpLevel">--</span>
+  </h2>
+  <p class="subtitle">
+    Progress: <span id="bpProgress">--</span>
+  </p>
+  <div class="bar" style="margin-top:14px;height:14px">
+    <div class="bar-fill" id="bpBar"></div>
+  </div>
+</section>
   <h2 class="section-title" id="stats">PLAYER STATISTICS</h2>
 
   <section class="stats">
@@ -348,6 +359,17 @@
       <div class="stat-value green" id="kd">--</div>
       <div class="stat-label">K/D RATIO</div>
     </div>
+    <div class="stat-card">
+  <div class="stat-icon">📈</div>
+  <div class="stat-value green" id="winRate">--</div>
+  <div class="stat-label">WIN RATE</div>
+</div>
+
+<div class="stat-card">
+  <div class="stat-icon">🎯</div>
+  <div class="stat-value blue" id="killsPerMatch">--</div>
+  <div class="stat-label">KILLS PER MATCH</div>
+</div>
   </section>
 
   <h2 class="section-title" id="modes">GAME MODES</h2>
@@ -369,13 +391,13 @@
       <p>Win rate: <strong id="duoRate">--</strong></p>
     </div>
 
-    <div class="mode-card">
-      <h3>SQUAD</h3>
-      <p>Wins: <strong id="squadWins">--</strong></p>
-      <p>Kills: <strong id="squadKills">--</strong></p>
-      <p>Matches: <strong id="squadMatches">--</strong></p>
-      <p>Win rate: <strong id="squadRate">--</strong></p>
-    </div>
+   <div class="mode-card">
+  <h3>LTM</h3>
+  <p>Wins: <strong id="ltmWins">--</strong></p>
+  <p>Kills: <strong id="ltmKills">--</strong></p>
+  <p>Matches: <strong id="ltmMatches">--</strong></p>
+  <p>Win rate: <strong id="ltmRate">--</strong></p>
+</div> 
   </section>
 
   <h2 class="section-title" id="chart">STATISTICS OVERVIEW</h2>
@@ -457,7 +479,8 @@
 
       const result = await response.json();
 
-      const stats = result.data?.stats?.all || result.stats?.all;
+     const data = result.data;
+const stats = data?.stats?.gamepad || data?.stats?.all;  
       if (!stats) {
         throw new Error("Unexpected statistics format");
       }
@@ -468,10 +491,18 @@
       setText("kills", overall.kills);
       setText("matches", overall.matches);
       setText("kd", overall.kd);
+setText("winRate", Number(overall.winRate).toFixed(2) + "%");
+setText("killsPerMatch", Number(overall.killsPerMatch).toFixed(2));
 
+const bp = data.battlePass || {};
+setText("bpLevel", bp.level);
+setText("bpProgress", bp.progress + "%");
+
+document.getElementById("bpBar").style.width =
+  (Number(bp.progress) || 0) + "%";
       fillMode("solo", stats.solo);
       fillMode("duo", stats.duo);
-      fillMode("squad", stats.squad);
+    fillMode("ltm", stats.ltm);
 
       const values = [
         Number(overall.wins) || 0,
