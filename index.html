@@ -4,49 +4,293 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KRISS GAMING</title>
+  <title>KRISS GAMING | Fortnite Stats</title>
+
   <style>
-    body {
+    :root {
+      --green: #39ff9c;
+      --blue: #39baff;
+      --background: #07111f;
+      --card: rgba(15, 31, 49, 0.94);
+      --muted: #91a8bd;
+    }
+
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 25px;
-      background: #101b2b;
-      color: white;
+      padding: 0;
+    }
+
+    body {
       font-family: Arial, sans-serif;
+      color: white;
+      min-height: 100vh;
+      background:
+        linear-gradient(120deg, rgba(4,12,24,.94),
+        rgba(4,18,32,.88)),
+        url("https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=2000&q=85")
+        center/cover fixed;
     }
 
-    header, section {
-      max-width: 850px;
-      margin: 20px auto;
+    header {
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #24415a;
+      background: rgba(4, 12, 24, .85);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      backdrop-filter: blur(12px);
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .logo span {
+      color: var(--green);
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 22px;
+      font-size: 14px;
+      transition: color .25s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    main {
+      width: min(1100px, 90%);
+      margin: 45px auto;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 30px;
+      background: var(--card);
+      border: 1px solid #254b66;
+      border-radius: 20px;
+      box-shadow: 0 15px 50px #0008;
+      animation: appear .7s ease;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      flex-shrink: 0;
+      border-radius: 20px;
+      border: 3px solid var(--green);
+      background: linear-gradient(135deg, #123b45, #174c7c);
+      display: grid;
+      place-items: center;
+      font-size: 35px;
+      font-weight: 900;
+      color: var(--green);
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .eyebrow {
+      color: var(--green);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 9px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 5vw, 40px);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .online {
+      display: inline-block;
+      margin-top: 13px;
+      color: var(--green);
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .section-title {
+      margin: 38px 0 18px;
+      font-size: 21px;
+      letter-spacing: 1px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid #25445c;
+      border-radius: 15px;
       padding: 22px;
-      background: #1b3045;
-      border-radius: 14px;
+      transition: transform .25s, border-color .25s;
     }
 
-    h1 { color: #43e6a0; }
-    h2 { color: #55baff; }
+    .stat-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--green);
+    }
+
+    .stat-icon {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .stat-label {
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
+
+    .green { color: var(--green); }
+    .blue { color: var(--blue); }
 
     .modes {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
     }
 
-    .mode {
-      background: #263f57;
-      padding: 16px;
-      border-radius: 12px;
+    .mode-card {
+      background: var(--card);
+      border: 1px solid #25445c;
+      border-radius: 15px;
+      padding: 22px;
+      transition: .25s;
     }
 
-    .stat {
-      margin: 12px 0;
-      font-size: 17px;
+    .mode-card:hover {
+      border-color: var(--blue);
+      transform: translateY(-4px);
     }
 
-    a { color: #43e6a0; }
+    .mode-card h3 {
+      color: var(--blue);
+      margin-bottom: 15px;
+    }
+
+    .mode-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 9px 0;
+    }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid #25445c;
+      border-radius: 15px;
+      padding: 25px;
+    }
+
+    .chart-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 40px;
+      align-items: center;
+      gap: 12px;
+      margin: 20px 0;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 12px;
+      background: #20364c;
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width 1s ease;
+    }
+
+    .tracker {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 13px 20px;
+      color: #06121d;
+      background: var(--green);
+      border-radius: 9px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: .25s;
+    }
+
+    .tracker:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #39ff9c66;
+    }
+
+    .message {
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
     footer {
       text-align: center;
-      padding: 25px;
-      color: #43e6a0;
+      padding: 35px;
+      margin-top: 50px;
+      color: var(--muted);
+      border-top: 1px solid #24415a;
+      background: rgba(4,12,24,.85);
+    }
+
+    footer strong {
+      color: var(--green);
+      letter-spacing: 2px;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 750px) {
+      header { padding: 18px 5%; }
+      nav a { margin-left: 10px; font-size: 12px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .modes { grid-template-columns: 1fr; }
+      .hero { flex-direction: column; align-items: flex-start; }
+    }
+
+    @media (max-width: 420px) {
+      nav { display: none; }
+      .stat-card { padding: 15px; }
+      .stat-value { font-size: 24px; }
     }
   </style>
 </head>
@@ -54,136 +298,207 @@
 <body>
 
 <header>
-  <h1>KRISS GAMING 🎮</h1>
-  <h2>Fortnite spēlētāja profils</h2>
-  <h3>HairyAxolotl6219</h3>
-  <p>Platforma: Xbox One</p>
+  <div class="logo">KRISS <span>GAMING</span></div>
+  <nav>
+    <a href="#stats">STATISTIKA</a>
+    <a href="#modes">REŽĪMI</a>
+    <a href="#chart">DIAGRAMMA</a>
+  </nav>
 </header>
 
-<section>
-  <h2>🏆 Mana kopējā statistika</h2>
-  <div class="stat">Uzvaras: <span id="wins">Ielādē...</span></div>
-  <div class="stat">Eliminācijas: <span id="kills">Ielādē...</span></div>
-  <div class="stat">Spēles: <span id="matches">Ielādē...</span></div>
-  <div class="stat">K/D: <span id="kd">Ielādē...</span></div>
-  <div class="stat">Uzvaru procents: <span id="winRate">Ielādē...</span></div>
-</section>
+<main>
 
-<section>
-  <h2>🎯 Solo, Duo un Squad statistika</h2>
-
-  <div class="modes">
-    <div class="mode">
-      <h2>🥇 SOLO</h2>
-      <p>Uzvaras: <span id="soloWins">-</span></p>
-      <p>Eliminācijas: <span id="soloKills">-</span></p>
-      <p>Spēles: <span id="soloMatches">-</span></p>
-      <p>K/D: <span id="soloKd">-</span></p>
-      <p>Uzvaru %: <span id="soloRate">-</span></p>
+  <section class="hero">
+    <div class="avatar" id="avatar">
+      <span id="avatarFallback">HA</span>
+      <!-- Šeit vēlāk vari ievietot savu profila attēlu. -->
     </div>
 
-    <div class="mode">
-      <h2>🥈 DUO</h2>
-      <p>Uzvaras: <span id="duoWins">-</span></p>
-      <p>Eliminācijas: <span id="duoKills">-</span></p>
-      <p>Spēles: <span id="duoMatches">-</span></p>
-      <p>K/D: <span id="duoKd">-</span></p>
-      <p>Uzvaru %: <span id="duoRate">-</span></p>
+    <div>
+      <div class="eyebrow">FORTNITE PLAYER PROFILE</div>
+      <h1>HairyAxolotl6219</h1>
+      <p class="subtitle">XBOX ONE · BATTLE ROYALE</p>
+      <span class="online">● PLAYER PROFILE</span>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="stats">PLAYER STATISTICS</h2>
+
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-icon">🏆</div>
+      <div class="stat-value green" id="wins">--</div>
+      <div class="stat-label">VICTORIES</div>
     </div>
 
-    <div class="mode">
-      <h2>🥉 SQUAD</h2>
-      <p>Uzvaras: <span id="squadWins">-</span></p>
-      <p>Eliminācijas: <span id="squadKills">-</span></p>
-      <p>Spēles: <span id="squadMatches">-</span></p>
-      <p>K/D: <span id="squadKd">-</span></p>
-      <p>Uzvaru %: <span id="squadRate">-</span></p>
+    <div class="stat-card">
+      <div class="stat-icon">🎯</div>
+      <div class="stat-value blue" id="kills">--</div>
+      <div class="stat-label">ELIMINATIONS</div>
     </div>
-  </div>
-</section>
 
-<section>
-  <h2>📊 Vidējā vieta spēlē</h2>
-  <p id="averagePlacement">
-    Šis rādītājs nav pieejams Fortnite-API statistikā.
-  </p>
-</section>
+    <div class="stat-card">
+      <div class="stat-icon">🎮</div>
+      <div class="stat-value blue" id="matches">--</div>
+      <div class="stat-label">MATCHES</div>
+    </div>
 
-<section>
-  <h2>🌐 Mans Fortnite profils</h2>
-  <a href="https://fortnitetracker.com/fortnite/profile/epic/HairyAxolotl6219/matchmaking/overview">
-    Atvērt Fortnite Tracker
+    <div class="stat-card">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-value green" id="kd">--</div>
+      <div class="stat-label">K/D RATIO</div>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="modes">GAME MODES</h2>
+
+  <section class="modes">
+    <div class="mode-card">
+      <h3>SOLO</h3>
+      <p>Wins: <strong id="soloWins">--</strong></p>
+      <p>Kills: <strong id="soloKills">--</strong></p>
+      <p>Matches: <strong id="soloMatches">--</strong></p>
+      <p>Win rate: <strong id="soloRate">--</strong></p>
+    </div>
+
+    <div class="mode-card">
+      <h3>DUO</h3>
+      <p>Wins: <strong id="duoWins">--</strong></p>
+      <p>Kills: <strong id="duoKills">--</strong></p>
+      <p>Matches: <strong id="duoMatches">--</strong></p>
+      <p>Win rate: <strong id="duoRate">--</strong></p>
+    </div>
+
+    <div class="mode-card">
+      <h3>SQUAD</h3>
+      <p>Wins: <strong id="squadWins">--</strong></p>
+      <p>Kills: <strong id="squadKills">--</strong></p>
+      <p>Matches: <strong id="squadMatches">--</strong></p>
+      <p>Win rate: <strong id="squadRate">--</strong></p>
+    </div>
+  </section>
+
+  <h2 class="section-title" id="chart">STATISTICS OVERVIEW</h2>
+
+  <section class="chart-card">
+    <div class="chart-row">
+      <span>Wins</span>
+      <div class="bar"><div class="bar-fill" id="winsBar"></div></div>
+      <strong id="winsPercent">--</strong>
+    </div>
+
+    <div class="chart-row">
+      <span>Kills</span>
+      <div class="bar"><div class="bar-fill" id="killsBar"></div></div>
+      <strong id="killsPercent">--</strong>
+    </div>
+
+    <div class="chart-row">
+      <span>Matches</span>
+      <div class="bar"><div class="bar-fill" id="matchesBar"></div></div>
+      <strong id="matchesPercent">--</strong>
+    </div>
+
+    <p class="message">
+      Diagramma parāda šo trīs rādītāju savstarpējo proporciju.
+    </p>
+  </section>
+
+  <a class="tracker"
+     href="https://fortnitetracker.com/fortnite/profile/epic/HairyAxolotl6219/matchmaking/overview"
+     target="_blank" rel="noopener">
+     OPEN FORTNITE TRACKER ↗
   </a>
-</section>
+
+  <p class="message" id="status">Loading Fortnite statistics...</p>
+
+</main>
 
 <footer>
-  <h2>KRISS GAMING</h2>
-  <p>Fortnite Player Dashboard</p>
+  <strong>KRISS GAMING</strong>
+  <p style="margin-top:10px">FORTNITE STATISTICS HUB</p>
 </footer>
 
 <script>
-async function loadStats() {
-  try {
-    const response = await fetch('data/stats.json');
-
-    if (!response.ok) {
-      throw new Error('HTTP ' + response.status);
-    }
-
-    const result = await response.json();
-
-    if (result.status !== 200 || !result.data) {
-      throw new Error('Fortnite API returned an error');
-    }
-
-    const stats = result.data.stats.all;
-
-    function show(id, value) {
-      document.getElementById(id).textContent =
-        value ?? 'Nav pieejams';
-    }
-
-    function displayMode(mode, prefix) {
-      if (!mode) return;
-
-      show(prefix + 'Wins', mode.wins);
-      show(prefix + 'Kills', mode.kills);
-      show(prefix + 'Matches', mode.matches);
-      show(prefix + 'Kd',
-        mode.kd != null ? Number(mode.kd).toFixed(2) : null
-      );
-      show(prefix + 'Rate',
-        mode.winRate != null
-          ? Number(mode.winRate).toFixed(2) + '%'
-          : null
-      );
-    }
-
-    const overall = stats.overall;
-
-    show('wins', overall.wins);
-    show('kills', overall.kills);
-    show('matches', overall.matches);
-    show('kd',
-      overall.kd != null ? Number(overall.kd).toFixed(2) : null
-    );
-    show('winRate',
-      overall.winRate != null
-        ? Number(overall.winRate).toFixed(2) + '%'
-        : null
-    );
-
-    displayMode(stats.solo, 'solo');
-    displayMode(stats.duo, 'duo');
-    displayMode(stats.squad, 'squad');
-
-  } catch (error) {
-    console.error('Could not load Fortnite stats:', error);
-    document.getElementById('wins').textContent = 'Neizdevās ielādēt';
+  function setText(id, value) {
+    document.getElementById(id).textContent =
+      value === undefined || value === null ? "--" : value;
   }
-}
 
-loadStats();
+  function getPercent(mode) {
+    if (!mode) return "--";
+    if (mode.winRate !== undefined) {
+      return Number(mode.winRate).toFixed(2) + "%";
+    }
+    if (mode.matches && mode.wins !== undefined) {
+      return (mode.wins / mode.matches * 100).toFixed(2) + "%";
+    }
+    return "--";
+  }
+
+  function fillMode(prefix, mode) {
+    if (!mode) return;
+
+    setText(prefix + "Wins", mode.wins);
+    setText(prefix + "Kills", mode.kills);
+    setText(prefix + "Matches", mode.matches);
+    setText(prefix + "Rate", getPercent(mode));
+  }
+
+  async function loadStats() {
+    try {
+      const response = await fetch("data/stats.json", {
+        cache: "no-store"
+      });
+
+      if (!response.ok) {
+        throw new Error("Stats file not found");
+      }
+
+      const result = await response.json();
+
+      const stats = result.data?.stats?.all || result.stats?.all;
+      if (!stats) {
+        throw new Error("Unexpected statistics format");
+      }
+
+      const overall = stats.overall || {};
+
+      setText("wins", overall.wins);
+      setText("kills", overall.kills);
+      setText("matches", overall.matches);
+      setText("kd", overall.kd);
+
+      fillMode("solo", stats.solo);
+      fillMode("duo", stats.duo);
+      fillMode("squad", stats.squad);
+
+      const values = [
+        Number(overall.wins) || 0,
+        Number(overall.kills) || 0,
+        Number(overall.matches) || 0
+      ];
+
+      const max = Math.max(...values, 1);
+      const ids = ["wins", "kills", "matches"];
+
+      ids.forEach((id, index) => {
+        const percent = values[index] / max * 100;
+        document.getElementById(id + "Bar").style.width =
+          percent + "%";
+        setText(id + "Percent", Math.round(percent) + "%");
+      });
+
+      setText("status", "Statistics loaded from stats.json");
+
+    } catch (error) {
+      console.error(error);
+      setText("status",
+        "Statistics could not be loaded. Check GitHub Actions and stats.json.");
+    }
+  }
+
+  loadStats();
 </script>
 
 </body>
