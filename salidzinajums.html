@@ -1,0 +1,323 @@
+
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRISS GAMING — Salīdzinājums</title>
+<link rel="icon" type="image/jpeg" href="./doctor-doom.jpg">
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#07111f">
+
+<style>
+:root {
+  --bg: #07111f;
+  --card: #101f32;
+  --green: #39ff9c;
+  --blue: #45a5ff;
+  --muted: #9aacc0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 22px 5%;
+  background: #040c18;
+  border-bottom: 1px solid #24415a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+.logo span { color: var(--green); }
+.back {
+  color: var(--green);
+  text-decoration: none;
+  font-weight: bold;
+}
+main {
+  width: min(1000px, 92%);
+  margin: 35px auto;
+}
+h1 {
+  text-align: center;
+  font-size: clamp(26px, 5vw, 42px);
+}
+.subtitle {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+.players {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+.player {
+  background: var(--card);
+  border: 1px solid #254b66;
+  border-radius: 17px;
+  padding: 23px;
+  text-align: center;
+}
+.player.kriss { border-top: 4px solid var(--green); }
+.player.friend { border-top: 4px solid var(--blue); }
+.player h2 { margin: 5px 0; }
+.player.kriss h2 { color: var(--green); }
+.player.friend h2 { color: var(--blue); }
+.gamertag {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.xbox {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 6px 12px;
+  background: #20364c;
+  border-radius: 20px;
+  font-size: 12px;
+}
+.section-title {
+  margin: 35px 0 15px;
+  font-size: 20px;
+}
+.table-wrap {
+  overflow-x: auto;
+  background: var(--card);
+  border: 1px solid #254b66;
+  border-radius: 15px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 440px;
+}
+th, td {
+  padding: 16px 13px;
+  text-align: center;
+  border-bottom: 1px solid #263d53;
+}
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--muted); font-size: 13px; }
+.kriss-value { color: var(--green); font-weight: bold; }
+.friend-value { color: var(--blue); font-weight: bold; }
+.winner {
+  color: #ffe27a;
+  font-size: 11px;
+  display: block;
+  margin-top: 4px;
+}
+.note {
+  background: #10283a;
+  border: 1px solid #27506a;
+  color: var(--muted);
+  padding: 15px;
+  border-radius: 12px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+.best {
+  margin-top: 22px;
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid #254b66;
+  border-radius: 15px;
+  text-align: center;
+}
+.best strong { color: var(--blue); }
+.status {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 20px;
+}
+footer {
+  text-align: center;
+  padding: 30px;
+  margin-top: 40px;
+  border-top: 1px solid #24415a;
+  color: var(--muted);
+}
+footer strong { color: var(--green); }
+@media(max-width:600px) {
+  header { flex-wrap: wrap; }
+  .players { grid-template-columns: 1fr; }
+  th, td { padding: 12px 9px; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">KRISS <span>GAMING</span></div>
+  <a class="back" href="./index.html">← ATPAKAĻ</a>
+</header>
+
+<main>
+  <h1>🏆 SPĒLĒTĀJU SALĪDZINĀJUMS</h1>
+  <p class="subtitle">Kurš ir priekšā Fortnite statistikā?</p>
+
+  <section class="players">
+    <div class="player kriss">
+      <h2>KRISS</h2>
+      <div class="gamertag">HairyAxolotl6219</div>
+      <span class="xbox">🎮 XBOX</span>
+    </div>
+
+    <div class="player friend">
+      <h2>WALTERHEIZZEN</h2>
+      <div class="gamertag">WalterHeizzen</div>
+      <span class="xbox">🎮 XBOX</span>
+    </div>
+  </section>
+
+  <h2 class="section-title">📊 GALVENĀ STATISTIKA</h2>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Rādītājs</th>
+          <th>KRISS</th>
+          <th>WALTERHEIZZEN</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>🏆 Uzvaras</td>
+          <td class="kriss-value" id="krissWins">--</td>
+          <td class="friend-value">0</td>
+        </tr>
+        <tr>
+          <td>🎯 Eliminācijas</td>
+          <td class="kriss-value" id="krissKills">--</td>
+          <td class="friend-value">0</td>
+        </tr>
+        <tr>
+          <td>🎮 Spēles</td>
+          <td class="kriss-value" id="krissMatches">--</td>
+          <td class="friend-value">1</td>
+        </tr>
+        <tr>
+          <td>⚡ K/D</td>
+          <td class="kriss-value" id="krissKD">--</td>
+          <td class="friend-value">—</td>
+        </tr>
+        <tr>
+          <td>📈 Uzvaru procents</td>
+          <td class="kriss-value" id="krissRate">--</td>
+          <td class="friend-value">0%</td>
+        </tr>
+        <tr>
+          <td>🎯 Eliminācijas spēlē</td>
+          <td class="kriss-value" id="krissKPM">--</td>
+          <td class="friend-value">0</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <section class="best">
+    <h2>🥇 Labākais rezultāts</h2>
+    <p>KRISS: <strong id="krissBest">Dati nav pieejami</strong></p>
+    <p>WalterHeizzen: <strong>TOP 25</strong></p>
+  </section>
+
+  <div class="note">
+    <strong>Par datiem:</strong> Tava statistika tiek ielādēta no
+    mājaslapas stats.json faila. Drauga dati pašlaik ir ievadīti
+    manuāli pēc sniegtās informācijas. Viņam ir viena spēle,
+    0 uzvaru un 0 elimināciju. K/D nav aprēķināms, ja nav
+    elimināciju.
+  </div>
+
+  <p class="status" id="status">Ielādējam KRISS statistiku...</p>
+</main>
+
+<footer>
+  <strong>KRISS GAMING</strong><br>
+  FORTNITE PLAYER COMPARISON
+</footer>
+
+<script>
+const friendStats = {
+  wins: 0,
+  kills: 0,
+  matches: 1,
+  kd: null,
+  winRate: 0,
+  killsPerMatch: 0,
+  best: "TOP 25"
+};
+
+function show(id, value) {
+  document.getElementById(id).textContent = value;
+}
+
+function number(value) {
+  const result = Number(value);
+  return Number.isFinite(result) ? result : 0;
+}
+
+async function loadComparison() {
+  try {
+    const response = await fetch("./data/stats.json", {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Neizdevās atrast stats.json");
+    }
+
+    const result = await response.json();
+    const data = result.data;
+    const stats = data?.stats?.gamepad || data?.stats?.all;
+
+    if (!stats || !stats.overall) {
+      throw new Error("Statistikas dati nav pieejami");
+    }
+
+    const overall = stats.overall;
+
+    show("krissWins", number(overall.wins));
+    show("krissKills", number(overall.kills));
+    show("krissMatches", number(overall.matches));
+    show("krissKD",
+      overall.kd == null ? "--" : number(overall.kd).toFixed(2)
+    );
+    show("krissRate",
+      overall.winRate == null
+        ? "--"
+        : number(overall.winRate).toFixed(2) + "%"
+    );
+    show("krissKPM",
+      overall.killsPerMatch == null
+        ? "--"
+        : number(overall.killsPerMatch).toFixed(2)
+    );
+
+    show("krissBest", "Skatīt Fortnite Tracker profilā");
+    show("status", "Tava statistika veiksmīgi ielādēta!");
+
+  } catch (error) {
+    console.error(error);
+    show("status",
+      "Neizdevās ielādēt statistiku. Pārbaudi data/stats.json."
+    );
+  }
+}
+
+loadComparison();
+</script>
+</body>
+</html>
