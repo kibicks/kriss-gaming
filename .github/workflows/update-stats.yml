@@ -28,6 +28,7 @@ jobs:
         run: |
           mkdir -p data
 
+          # KRISS statistics
           curl --fail --silent --show-error --get \
             "https://fortnite-api.com/v2/stats/br/v2" \
             --data-urlencode "name=HairyAxolotl6219" \
@@ -35,6 +36,15 @@ jobs:
             --data-urlencode "timeWindow=lifetime" \
             --header "Authorization: $FORTNITE_API_KEY" \
             --output data/stats.json
+
+          # WalterHeizzen statistics
+          curl --fail --silent --show-error --get \
+            "https://fortnite-api.com/v2/stats/br/v2" \
+            --data-urlencode "name=WalterHeizzen" \
+            --data-urlencode "accountType=epic" \
+            --data-urlencode "timeWindow=lifetime" \
+            --header "Authorization: $FORTNITE_API_KEY" \
+            --output data/friend-stats.json
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
