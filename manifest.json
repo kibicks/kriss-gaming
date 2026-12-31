@@ -1,0 +1,18 @@
+
+{
+  "name": "KRISS GAMING",
+  "short_name": "KRISS GAMING",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "icons": [
+    {
+      "src": "./doctor-doom.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
