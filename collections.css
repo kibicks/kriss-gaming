@@ -1,0 +1,35 @@
+:root { color-scheme:dark; --bg:#07111f; --card:#101f31; --green:#39ff9c; --blue:#39baff; --muted:#a6bbce; --line:#29465e; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:Arial,sans-serif; color:white; background:radial-gradient(ellipse at top right,#153752,var(--bg) 65%); min-height:100vh; }
+header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding:22px max(5%,calc((100% - 1100px)/2)); border-bottom:1px solid var(--line); background:var(--bg); }
+a { color:var(--green); }
+.logo { font-size:23px; font-weight:900; letter-spacing:2px; color:white; text-decoration:none; }
+.logo span, .eyebrow { color:var(--green); }
+nav { display:flex; flex-wrap:wrap; gap:14px; }
+nav a { font-weight:bold; text-decoration:none; font-size:14px; }
+main { width:min(1100px,90%); margin:40px auto 70px; }
+.eyebrow { font-size:12px; font-weight:bold; letter-spacing:2px; }
+h1 { font-size:clamp(30px,5vw,52px); margin:10px 0; }
+.muted, #count, .credit { color:var(--muted); line-height:1.55; }
+.filters { display:flex; flex-wrap:wrap; gap:10px; margin:24px 0 12px; }
+input, select, button { font:inherit; }
+input, select, .control { border:1px solid var(--line); border-radius:10px; padding:11px 13px; background:var(--card); color:white; }
+input { flex:1 1 200px; }
+button { cursor:pointer; }
+:focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(190px,100%),1fr)); gap:16px; }
+.tile { display:block; overflow:hidden; padding:0; text-align:left; color:white; background:var(--card); border:1px solid var(--line); border-radius:15px; }
+.tile:hover { border-color:var(--green); }
+.tile img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:radial-gradient(circle,#254e70,#101f31 75%); }
+body[data-group="cars"] .tile img { aspect-ratio:4/3; }
+.caption { padding:14px; }
+.caption strong { display:block; font-size:17px; margin-bottom:5px; }
+.caption span { color:var(--muted); font-size:13px; }
+.credit { font-size:13px; margin-top:30px; }
+dialog { width:min(500px,92vw); max-height:90vh; background:var(--card); color:white; border:1px solid var(--line); border-radius:16px; padding:18px; }
+dialog::backdrop { background:#020812dd; }
+dialog img { display:block; width:100%; max-height:58vh; object-fit:contain; border-radius:10px; background:#18334d; }
+.head, .controls { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 14px; }
+.head h2 { margin:0; font-size:21px; }
+.controls { margin:14px 0 0; }
+.control:disabled { opacity:.45; cursor:default; }

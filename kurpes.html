@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Kurpju galerija | KRISS GAMING</title>
+  <link rel="stylesheet" href="./collections.css">
+</head>
+<body data-group="shoes">
+  <header>
+    <a class="logo" href="./index.html">KRISS <span>GAMING</span></a>
+    <nav aria-label="Galerijas">
+      <a href="./index.html">← Sākumlapa</a>
+      <a href="./masinas.html">Mašīnas</a>
+      <a href="./kurpes.html">Kurpes</a>
+    </nav>
+  </header>
+  <main>
+    <div class="eyebrow">FORTNITE COLLECTION</div>
+    <h1>Kurpju galerija</h1>
+    <p class="muted">Apskati Fortnite kurpes jeb Kicks. Nospied uz attēla, lai to palielinātu.</p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Meklēt pēc nosaukuma…" aria-label="Meklēt pēc nosaukuma">
+      <select id="series" aria-label="Filtrēt pēc sērijas"><option value="">Visas sērijas</option></select>
+    </div>
+    <p id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="gallery"></div>
+    <p class="credit">Fortnite attēli pieder to attiecīgajiem tiesību īpašniekiem. Kataloga dati no <a href="https://fortnite-api.com/" target="_blank" rel="noopener noreferrer">Fortnite API</a>.</p>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="head"><h2 id="viewerTitle"></h2><button class="control" id="close" type="button">Aizvērt ✕</button></div>
+    <img id="largeImage" alt="">
+    <p class="muted" id="details"></p>
+    <div class="controls"><button class="control" id="prev" type="button">← Iepriekšējais</button><button class="control" id="next" type="button">Nākamais →</button></div>
+  </dialog>
+  <script src="./collections-data.js"></script>
+  <script src="./collections.js"></script>
+</body>
+</html>
+
