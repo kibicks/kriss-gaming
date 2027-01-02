@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="lv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <title>Skinu galerija | KRISS GAMING</title>
+  <style>
+    :root { color-scheme:dark; --bg:#07111f; --card:#101f31; --green:#39ff9c; --blue:#39baff; --muted:#a6bbce; --line:#29465e; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Arial,sans-serif; color:white; background:radial-gradient(ellipse at top right,#153752,var(--bg) 65%); min-height:100vh; }
+    header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; padding:22px max(5%,calc((100% - 1100px)/2)); border-bottom:1px solid var(--line); background:#07111f; }
+    a { color:var(--green); }
+    .logo { font-size:23px; font-weight:900; letter-spacing:2px; color:white; text-decoration:none; }
+    .logo span { color:var(--green); }
+    .back { font-weight:bold; text-decoration:none; }
+    main { width:min(1100px,90%); margin:42px auto 70px; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:bold; letter-spacing:2px; }
+    h1 { font-size:clamp(30px,5vw,52px); margin:10px 0; }
+    .muted, #count, .credit { color:var(--muted); line-height:1.55; }
+    .filters { display:flex; flex-wrap:wrap; gap:12px; margin:26px 0 12px; }
+    input, select, button { font:inherit; }
+    input, select { background:var(--card); color:white; border:1px solid var(--line); border-radius:10px; padding:12px; }
+    input { flex:1 1 200px; }
+    :focus-visible { outline:3px solid var(--green); outline-offset:3px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr)); gap:16px; }
+    .tile { display:block; overflow:hidden; padding:0; text-align:left; color:white; background:var(--card); border:1px solid var(--line); border-radius:15px; cursor:pointer; transition:transform .2s,border-color .2s; }
+    .tile:hover { transform:translateY(-4px); border-color:var(--green); }
+    .tile img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:radial-gradient(circle,#254e70,#101f31 75%); }
+    .caption { padding:14px; }
+    .caption strong { display:block; font-size:18px; margin-bottom:5px; }
+    .caption span { color:var(--muted); font-size:13px; }
+    .credit { font-size:13px; margin-top:30px; }
+    dialog { width:min(460px,92vw); max-height:90vh; background:var(--card); color:white; border:1px solid var(--line); border-radius:16px; padding:18px; }
+    dialog::backdrop { background:#020812dd; }
+    dialog img { display:block; width:100%; max-height:55vh; object-fit:contain; border-radius:10px; background:#18334d; }
+    .head, .controls { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:14px; }
+    .controls { margin:14px 0 0; }
+    .control { border:1px solid var(--line); background:#20364c; color:white; border-radius:8px; padding:8px 12px; cursor:pointer; }
+    .control:disabled { opacity:.45; cursor:default; }
+    @media (prefers-reduced-motion:reduce) { .tile { transition:none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="./index.html">KRISS <span>GAMING</span></a>
+    <a class="back" href="./index.html">← Uz sākumlapu</a>
+  </header>
+  <main>
+    <div class="eyebrow">FORTNITE COLLECTION</div>
+    <h1>Skinu galerija</h1>
+    <p class="muted">Apskati Fortnite tēlus un nospied uz attēla, lai to palielinātu.</p>
+    <div class="filters">
+      <input id="search" type="search" placeholder="Meklēt skinu…" aria-label="Meklēt skinu">
+      <select id="rarity" aria-label="Filtrēt pēc retuma"><option value="">Visi retumi</option></select>
+    </div>
+    <p id="count" role="status" aria-live="polite"></p>
+    <div class="grid" id="gallery"></div>
+    <p class="credit">Fortnite tēlu attēli pieder Epic Games. Kataloga dati no <a href="https://fortnite-api.com/" target="_blank" rel="noopener noreferrer">Fortnite API</a>.</p>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="head"><h2 id="viewerTitle"></h2><button class="control" id="close" type="button">Aizvērt ✕</button></div>
+    <img id="largeImage" alt="">
+    <p class="muted" id="details"></p>
+    <div class="controls"><button class="control" id="prev" type="button">← Iepriekšējais</button><button class="control" id="next" type="button">Nākamais →</button></div>
+  </dialog>
+  <script src="./skins-data.js"></script>
+  <script>
+    const gallery = document.getElementById('gallery');
+    const search = document.getElementById('search');
+    const rarity = document.getElementById('rarity');
+    const viewer = document.getElementById('viewer');
+    let visible = [], current = 0;
+    [...new Set(skins.map(item => item.rarity).filter(Boolean))].sort().forEach(value => {
+      const option = document.createElement('option');
+      option.value = value; option.textContent = value; rarity.append(option);
+    });
+    function showImage(index) {
+      current = index;
+      const item = visible[current];
+      document.getElementById('viewerTitle').textContent = item.name;
+      const image = document.getElementById('largeImage');
+      image.src = item.image; image.alt = item.name;
+      const season = item.chapter && item.season ? ' · Chapter ' + item.chapter + ', Season ' + item.season : '';
+      document.getElementById('details').textContent = (item.rarity || 'Fortnite') + season;
+      document.getElementById('prev').disabled = current === 0;
+      document.getElementById('next').disabled = current === visible.length - 1;
+    }
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      visible = skins.filter(item => item.name.toLowerCase().includes(query) && (!rarity.value || item.rarity === rarity.value));
+      gallery.replaceChildren();
+      document.getElementById('count').textContent = 'Skini ' + visible.length + ' no ' + skins.length;
+      if (!visible.length) {
+        const message = document.createElement('p'); message.className = 'muted';
+        message.textContent = 'Nekas nav atrasts. Maini meklējumu vai filtru.'; gallery.append(message);
+      }
+      visible.forEach((item,index) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'tile';
+        const image = document.createElement('img'); image.src = item.image; image.alt = ''; image.loading = 'lazy';
+        const caption = document.createElement('div'); caption.className = 'caption';
+        const name = document.createElement('strong'); name.textContent = item.name;
+        const label = document.createElement('span'); label.textContent = item.rarity || 'Fortnite';
+        caption.append(name,label); button.append(image,caption);
+        button.addEventListener('click', () => { showImage(index); viewer.showModal(); });
+        gallery.append(button);
+      });
+    }
+    search.addEventListener('input',render); rarity.addEventListener('change',render);
+    document.getElementById('close').addEventListener('click', () => viewer.close());
+    document.getElementById('prev').addEventListener('click', () => { if(current>0) showImage(current-1); });
+    document.getElementById('next').addEventListener('click', () => { if(current<visible.length-1) showImage(current+1); });
+    viewer.addEventListener('keydown', event => {
+      if(event.key === 'ArrowLeft' && current>0) showImage(current-1);
+      if(event.key === 'ArrowRight' && current<visible.length-1) showImage(current+1);
+    });
+    render();
+  </script>
+</body>
+</html>
