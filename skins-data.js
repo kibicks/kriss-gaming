@@ -102,5 +102,165 @@ const skins = [
         "rarity":  "Legendary",
         "chapter":  "2",
         "season":  "2"
+    },
+    {
+        "name":  "Ice King",
+        "id":  "Character_SonnetSpirit",
+        "image":  "skin-assets/character_sonnetspirit.png",
+        "rarity":  "Epic",
+        "chapter":  "7",
+        "season":  "1"
+    },
+    {
+        "name":  "Black Knight",
+        "id":  "CID_035_Athena_Commando_M_Medieval",
+        "image":  "skin-assets/cid_035_athena_commando_m_medieval.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "2"
+    },
+    {
+        "name":  "Dark Voyager",
+        "id":  "CID_088_Athena_Commando_M_SpaceBlack",
+        "image":  "skin-assets/cid_088_athena_commando_m_spaceblack.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "3"
+    },
+    {
+        "name":  "Carbide",
+        "id":  "CID_115_Athena_Commando_M_CarbideBlue",
+        "image":  "skin-assets/cid_115_athena_commando_m_carbideblue.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "4"
+    },
+    {
+        "name":  "The Visitor",
+        "id":  "CID_140_Athena_Commando_M_Visitor",
+        "image":  "skin-assets/cid_140_athena_commando_m_visitor.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "4"
+    },
+    {
+        "name":  "The Foundation",
+        "id":  "CID_A_286_Athena_Commando_M_Turtleneck",
+        "image":  "skin-assets/cid_a_286_athena_commando_m_turtleneck.png",
+        "rarity":  "Legendary",
+        "chapter":  "3",
+        "season":  "1"
+    },
+    {
+        "name":  "Spider-Man",
+        "id":  "CID_A_293_Athena_Commando_M_ParallelComic",
+        "image":  "skin-assets/cid_a_293_athena_commando_m_parallelcomic.png",
+        "rarity":  "MARVEL SERIES",
+        "chapter":  "3",
+        "season":  "1"
+    },
+    {
+        "name":  "Doctor Doom",
+        "id":  "CID_846_Athena_Commando_M_HightowerDate",
+        "image":  "skin-assets/cid_846_athena_commando_m_hightowerdate.png",
+        "rarity":  "MARVEL SERIES",
+        "chapter":  "2",
+        "season":  "4"
+    },
+    {
+        "name":  "Deadpool",
+        "id":  "CID_705_Athena_Commando_M_Donut",
+        "image":  "skin-assets/cid_705_athena_commando_m_donut.png",
+        "rarity":  "MARVEL SERIES",
+        "chapter":  "2",
+        "season":  "2"
+    },
+    {
+        "name":  "Bushranger",
+        "id":  "CID_611_Athena_Commando_M_WeepingWoods",
+        "image":  "skin-assets/cid_611_athena_commando_m_weepingwoods.png",
+        "rarity":  "Rare",
+        "chapter":  "2",
+        "season":  "1"
+    },
+    {
+        "name":  "DJ Yonder",
+        "id":  "CID_233_Athena_Commando_M_FortniteDJ",
+        "image":  "skin-assets/cid_233_athena_commando_m_fortnitedj.png",
+        "rarity":  "Epic",
+        "chapter":  "1",
+        "season":  "6"
+    },
+    {
+        "name":  "Calamity",
+        "id":  "CID_237_Athena_Commando_F_Cowgirl",
+        "image":  "skin-assets/cid_237_athena_commando_f_cowgirl.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "6"
+    },
+    {
+        "name":  "Dire",
+        "id":  "CID_230_Athena_Commando_M_Werewolf",
+        "image":  "skin-assets/cid_230_athena_commando_m_werewolf.png",
+        "rarity":  "Legendary",
+        "chapter":  "1",
+        "season":  "6"
+    },
+    {
+        "name":  "Zoey",
+        "id":  "CID_119_Athena_Commando_F_Candy",
+        "image":  "skin-assets/cid_119_athena_commando_f_candy.png",
+        "rarity":  "Epic",
+        "chapter":  "1",
+        "season":  "4"
+    },
+    {
+        "name":  "Sparkle Specialist",
+        "id":  "CID_039_Athena_Commando_F_Disco",
+        "image":  "skin-assets/cid_039_athena_commando_f_disco.png",
+        "rarity":  "Epic",
+        "chapter":  "1",
+        "season":  "2"
+    },
+    {
+        "name":  "Dark Bomber",
+        "id":  "CID_229_Athena_Commando_F_DarkBomber",
+        "image":  "skin-assets/cid_229_athena_commando_f_darkbomber.png",
+        "rarity":  "DARK SERIES",
+        "chapter":  "1",
+        "season":  "6"
+    },
+    {
+        "name":  "Brite Bomber",
+        "id":  "CID_044_Athena_Commando_F_SciPop",
+        "image":  "skin-assets/cid_044_athena_commando_f_scipop.png",
+        "rarity":  "Rare",
+        "chapter":  "1",
+        "season":  "1"
+    },
+    {
+        "name":  "Tomatohead",
+        "id":  "CID_109_Athena_Commando_M_Pizza",
+        "image":  "skin-assets/cid_109_athena_commando_m_pizza.png",
+        "rarity":  "Epic",
+        "chapter":  "1",
+        "season":  "3"
+    },
+    {
+        "name":  "Beef Boss",
+        "id":  "CID_185_Athena_Commando_M_DurrburgerHero",
+        "image":  "skin-assets/cid_185_athena_commando_m_durrburgerhero.png",
+        "rarity":  "Epic",
+        "chapter":  "1",
+        "season":  "5"
+    },
+    {
+        "name":  "Mancake",
+        "id":  "CID_962_Athena_Commando_M_FlapjackWrangler",
+        "image":  "skin-assets/cid_962_athena_commando_m_flapjackwrangler.png",
+        "rarity":  "Epic",
+        "chapter":  "2",
+        "season":  "5"
     }
 ];

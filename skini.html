@@ -26,6 +26,12 @@
     .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(170px,100%),1fr)); gap:16px; }
     .tile { display:block; overflow:hidden; padding:0; text-align:left; color:white; background:var(--card); border:1px solid var(--line); border-radius:15px; cursor:pointer; transition:transform .2s,border-color .2s; }
     .tile:hover { transform:translateY(-4px); border-color:var(--green); }
+    .skin-item { position:relative; min-width:0; }
+    .skin-item .tile { width:100%; height:100%; }
+    .favorite { position:absolute; top:8px; right:8px; border:1px solid var(--line); border-radius:50%; width:36px; height:36px; background:#07111fe8; color:white; cursor:pointer; font-size:21px; }
+    .favorite[aria-pressed="true"] { color:#ffd36b; border-color:#ffd36b; }
+    .favorites-filter { background:var(--card); color:white; border:1px solid var(--line); border-radius:10px; padding:12px; cursor:pointer; }
+    .favorites-filter[aria-pressed="true"] { color:#ffd36b; border-color:#ffd36b; }
     .tile img { display:block; width:100%; aspect-ratio:1; object-fit:contain; background:radial-gradient(circle,#254e70,#101f31 75%); }
     .caption { padding:14px; }
     .caption strong { display:block; font-size:18px; margin-bottom:5px; }
@@ -53,6 +59,7 @@
     <div class="filters">
       <input id="search" type="search" placeholder="Meklēt skinu…" aria-label="Meklēt skinu">
       <select id="rarity" aria-label="Filtrēt pēc retuma"><option value="">Visi retumi</option></select>
+      <button class="favorites-filter" id="favoritesOnly" type="button" aria-pressed="false">☆ Mani favorīti</button>
     </div>
     <p id="count" role="status" aria-live="polite"></p>
     <div class="grid" id="gallery"></div>
@@ -71,6 +78,15 @@
     const rarity = document.getElementById('rarity');
     const viewer = document.getElementById('viewer');
     let visible = [], current = 0;
+    const storageKey = 'kriss-gaming-skin-favorites-v1';
+    let favorites = new Set(), favoritesOnly = false;
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      if (Array.isArray(saved)) favorites = new Set(saved);
+    } catch (error) { /* Storage may be unavailable. */ }
+    function saveFavorites() {
+      try { localStorage.setItem(storageKey, JSON.stringify([...favorites])); } catch (error) { /* Keep the current session usable. */ }
+    }
     [...new Set(skins.map(item => item.rarity).filter(Boolean))].sort().forEach(value => {
       const option = document.createElement('option');
       option.value = value; option.textContent = value; rarity.append(option);
@@ -88,7 +104,7 @@
     }
     function render() {
       const query = search.value.trim().toLowerCase();
-      visible = skins.filter(item => item.name.toLowerCase().includes(query) && (!rarity.value || item.rarity === rarity.value));
+      visible = skins.filter(item => item.name.toLowerCase().includes(query) && (!rarity.value || item.rarity === rarity.value) && (!favoritesOnly || favorites.has(item.id)));
       gallery.replaceChildren();
       document.getElementById('count').textContent = 'Skini ' + visible.length + ' no ' + skins.length;
       if (!visible.length) {
@@ -103,10 +119,29 @@
         const label = document.createElement('span'); label.textContent = item.rarity || 'Fortnite';
         caption.append(name,label); button.append(image,caption);
         button.addEventListener('click', () => { showImage(index); viewer.showModal(); });
-        gallery.append(button);
+        const wrapper = document.createElement('div'); wrapper.className = 'skin-item';
+        const favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'favorite';
+        const selected = favorites.has(item.id);
+        favorite.textContent = selected ? '★' : '☆';
+        favorite.setAttribute('aria-pressed', String(selected));
+        favorite.setAttribute('aria-label', (selected ? 'Noņemt no favorītiem ' : 'Pievienot favorītiem ') + item.name);
+        favorite.addEventListener('click', () => {
+          if (favorites.has(item.id)) favorites.delete(item.id); else favorites.add(item.id);
+          saveFavorites(); render();
+          const matching = [...gallery.querySelectorAll('.favorite')].find(el => el.dataset.id === item.id);
+          if (matching) matching.focus(); else document.getElementById('favoritesOnly').focus();
+        });
+        favorite.dataset.id = item.id;
+        wrapper.append(button, favorite); gallery.append(wrapper);
       });
     }
     search.addEventListener('input',render); rarity.addEventListener('change',render);
+    document.getElementById('favoritesOnly').addEventListener('click', event => {
+      favoritesOnly = !favoritesOnly;
+      event.currentTarget.setAttribute('aria-pressed', String(favoritesOnly));
+      event.currentTarget.textContent = favoritesOnly ? '★ Mani favorīti' : '☆ Mani favorīti';
+      render();
+    });
     document.getElementById('close').addEventListener('click', () => viewer.close());
     document.getElementById('prev').addEventListener('click', () => { if(current>0) showImage(current-1); });
     document.getElementById('next').addEventListener('click', () => { if(current<visible.length-1) showImage(current+1); });
